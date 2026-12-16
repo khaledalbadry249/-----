@@ -1,6 +1,14 @@
-const C='adhkar-v2';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
-e.respondWith(fetch(r).then(n=>{if(n&&n.ok){const cp=n.clone();caches.open(C).then(c=>c.put(r,cp))}return n}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./index.html'))))});
+const C='quran-adhkar-v1';
+const CORE=['./','index.html','mushaf.html','manifest.json'];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))))});
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{
+  const r=e.request,u=new URL(r.url),same=u.origin===location.origin;
+  if(r.method!=='GET'||!(same||/api\.quran\.com|cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/.test(u.host)))return;
+  e.respondWith(caches.open(C).then(async c=>{
+    const hit=await c.match(r,{ignoreSearch:same});
+    const net=fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x});
+    if(hit){if(same)e.waitUntil(net.catch(()=>{}));return hit}
+    return net;
+  }));
+});

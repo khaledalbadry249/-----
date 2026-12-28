@@ -1,15 +1,14 @@
 {
- "name": "مختصر النصيحة في الأذكار",
- "short_name": "الأذكار",
- "description": "أذكار الصباح والمساء وغيرها مع عدّاد ومسبحة",
- "lang": "ar",
- "dir": "rtl",
+ "id": "./index.html",
+ "name": "قرآن وأذكار",
+ "short_name": "قرآن وأذكار",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
- "orientation": "portrait",
+ "dir": "rtl",
+ "lang": "ar",
+ "background_color": "#213d33",
  "theme_color": "#0e1c3d",
- "background_color": "#0e1c3d",
  "icons": [
   {
    "src": "icon-192.png",
@@ -22,12 +21,6 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
-  },
-  {
-   "src": "icon-maskable-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
   }
  ]
 }
